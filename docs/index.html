@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Explore Weibull Chen hazard shapes and compare fitted distributions on Aarset and Sylwia lifetime data.">
+<title>Weibull Chen Lifetime Explorer</title>
+<style>
+:root{color-scheme:light;--ink:#223a39;--soft:#536765;--bg:#f3f3e9;--paper:#fffef8;--line:#d6ddd3;--dark:#183e3d;--green:#176d5d;--clay:#ad5339;--blue:#375fa0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}a{color:#14584d;text-underline-offset:4px}a:hover{text-decoration-thickness:2px}button,select,input{font:inherit}button,select{min-height:41px;border:1px solid #a7b9ac;border-radius:7px;background:var(--paper);color:var(--ink);padding:6px 10px}button{cursor:pointer}button:hover{background:#e7f1e7}button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--clay);outline-offset:3px}.primary{background:var(--green);color:white;border-color:var(--green);font-weight:700}.primary:hover{background:#135644}.wrap{width:min(1120px,calc(100% - 44px));margin:auto}.nav{background:var(--paper);border-bottom:1px solid var(--line)}.nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0}.nav strong{font-size:.91rem}.nav nav{display:flex;gap:13px;flex-wrap:wrap;justify-content:flex-end;font-size:.85rem}.hero{background:var(--dark);color:#f8fff0}.hero .wrap{padding:23px 0 22px}.hero h1{font:500 clamp(2.1rem,5vw,4rem)/1.03 Georgia,serif;letter-spacing:-.04em;margin:0}.hero p{color:#e5f2e5;max-width:720px;margin:9px 0 0}main.wrap{padding:14px 0 25px}.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:14px}.toolbar,.params{padding:10px 14px;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center;flex-wrap:wrap}.toolbar label,.params label{font-size:.83rem;color:var(--soft)}.toolbar select{display:block;margin-top:2px}.toolbar button{align-self:flex-end;font-size:.89rem}.time{flex:1 1 170px}.toolbar input[type=range],.params input{display:block;width:100%;accent-color:var(--green);margin:4px 0 0}.params{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#f0f5ea}.params output,.time output{color:var(--ink);font-weight:750;margin-left:4px}.numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:9px 14px;border-bottom:1px solid var(--line)}.number{background:#edf4e8;border-radius:8px;padding:7px 11px}.number span{font-size:.8rem;color:var(--soft);display:block}.number strong{font-size:1.35rem;line-height:1.22;font-variant-numeric:tabular-nums}.plots{display:grid;grid-template-columns:1fr 1fr;padding:11px 9px 8px}.plot{padding:0 8px;min-width:0}.plot+.plot{border-left:1px solid var(--line)}h2{font:500 clamp(1.35rem,3vw,1.9rem)/1.16 Georgia,serif;margin:0}.plot p,.description,.foot{font-size:.84rem;color:var(--soft);margin:4px 0}.plot svg,.data svg{width:100%;display:block;touch-action:pan-y}.key{display:flex;gap:8px 13px;flex-wrap:wrap;color:var(--soft);font-size:.78rem;margin:3px 0 0}.key i{display:inline-block;width:13px;height:3px;vertical-align:middle;margin-right:4px}.axis{fill:var(--soft);font:11px system-ui,sans-serif}.grid{stroke:#dce7dd;stroke-width:1}.heading,.data{padding:11px 14px}.heading{border-bottom:1px solid var(--line)}.fit-controls{display:flex;gap:9px 15px;flex-wrap:wrap;margin-top:8px}.fit-controls label{font-size:.84rem}.fit-controls select{margin-left:4px}.fit-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,33%);gap:13px;align-items:start}.fit-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}.fit-table td,.fit-table th{padding:6px 7px;border-bottom:1px solid var(--line);text-align:left;font-size:.8rem}.fit-table th{color:var(--soft)}.fit-table tr.active{background:#edf4e8;font-weight:700}.foot{padding:0 2px}.small{font-size:.78rem;color:var(--soft)}
+@media(max-width:720px){.wrap{width:calc(100% - 22px)}.hero .wrap{padding:16px 0}.hero p{font-size:.92rem}.plots,.fit-cols{grid-template-columns:1fr}.plot+.plot{border-left:0;border-top:1px solid var(--line);margin-top:6px;padding-top:9px}.toolbar,.params,.heading,.data{padding:8px}.params{grid-template-columns:1fr 1fr}.numbers{padding:8px;gap:5px}.number{padding:5px 7px}.number strong{font-size:1.15rem}.nav nav{gap:6px 10px}.fit-controls select{display:block;margin-left:0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap"><strong>Weibull Chen Lifetime Explorer</strong><nav aria-label="Resources"><a href="#datasets">Lifetime data</a><a href="https://doi.org/10.1007/s40304-019-00185-4">Reference paper</a><a href="https://colab.research.google.com/github/AbdurRahman04/New-Extension-of-Chen-Distribution/blob/main/Weibull_Chen.ipynb">Colab</a></nav></div></header>
+<section class="hero"><div class="wrap"><h1>When are components most likely to fail?</h1><p>Watch the Chen and Weibull hazards add together, then compare the model with two lifetime datasets from the original study.</p></div></section>
+<main class="wrap">
+<section class="panel" id="explorer" aria-label="Model explorer">
+<div class="toolbar">
+<label>Hazard example<select id="preset"></select></label>
+<button class="primary" id="play" type="button">Play time</button>
+<button id="reset" type="button">Reset time</button>
+<label class="time">Time <output id="timeValue"></output><input id="time" type="range" min="0.02" max="2" step="0.01"></label>
+</div>
+<div class="params">
+<label>Chen rate α <output id="alphaValue"></output><input id="alpha" type="range" min="0" max="0.8" step="0.01"></label>
+<label>Chen shape β <output id="betaValue"></output><input id="beta" type="range" min="0.15" max="1.6" step="0.01"></label>
+<label>Weibull rate λ <output id="lambdaValue"></output><input id="lambda" type="range" min="0" max="1.5" step="0.01"></label>
+<label>Weibull shape θ <output id="thetaValue"></output><input id="theta" type="range" min="0.2" max="2.6" step="0.01"></label>
+</div>
+<div class="numbers">
+<div class="number"><span>Total hazard at time</span><strong id="hazardValue"></strong></div>
+<div class="number"><span>Survival through time</span><strong id="survivalValue"></strong></div>
+<div class="number"><span>Failed by time</span><strong id="failedValue"></strong></div>
+</div>
+<div class="plots">
+<div class="plot"><h2>Hazard components</h2><p>Instantaneous failure rate among surviving units.</p><svg id="hazard" role="img" aria-label="Chen, Weibull, and total hazard"></svg>
+<div class="key"><span><i style="background:#176d5d"></i>Total</span><span><i style="background:#ad5339"></i>Chen</span><span><i style="background:#375fa0"></i>Weibull</span></div></div>
+<div class="plot"><h2>Survival and failure</h2><p>Failure probability rises as survival falls.</p><svg id="survival" role="img" aria-label="Survival and failure probability"></svg>
+<div class="key"><span><i style="background:#176d5d"></i>Survival</span><span><i style="background:#ad5339"></i>Failure probability</span></div></div>
+</div>
+</section>
+<section class="panel" id="datasets" aria-labelledby="dataTitle">
+<div class="heading"><h2 id="dataTitle">Compare fits on the lifetime data</h2>
+<div class="fit-controls">
+<label>Dataset<select id="dataset"></select></label>
+<label>Highlight a fitted curve<select id="model"></select></label>
+</div>
+<p class="description" id="datasetInfo"></p>
+</div>
+<div class="data fit-cols"><div><svg id="comparison" role="img" aria-label="Empirical and fitted cumulative probabilities"></svg><div id="fitKey" class="key"></div></div>
+<div><table class="fit-table"><thead><tr><th scope="col">Model</th><th scope="col">Computed D</th><th scope="col">Paper D</th></tr></thead><tbody id="scores"></tbody></table>
+<p class="small">A smaller K–S distance means a closer match to the empirical CDF. Computed values use rounded parameters. Paper values are from Tables 4 and 6.</p></div></div>
+</section>
+<p class="foot">Research companion to Tarvirdizade and Ahmadpour’s Weibull Chen study. <a href="https://github.com/AbdurRahman04/New-Extension-of-Chen-Distribution">GitHub repository</a></p>
+</main>
+<script id="source" type="application/json">{"examples": {"aarset": {"name": "Aarset component lifetimes", "n": 50, "wc": [1e-10, 0.708, 0.1014, 0.5042], "chen": [0.0205, 0.3444, 0, 1], "weibull": [0, 1, 0.027, 0.949], "additive": [3e-06, 2.9379, 0.1038, 0.3666], "published_ks": [0.0932, 0.1669, 0.1928, 0.1252], "observations": [0.1, 0.2, 1.0, 1.0, 1.0, 1.0, 1.0, 2.0, 3.0, 6.0, 7.0, 11.0, 12.0, 18.0, 18.0, 18.0, 18.0, 18.0, 21.0, 32.0, 36.0, 40.0, 45.0, 46.0, 47.0, 50.0, 55.0, 60.0, 63.0, 63.0, 67.0, 67.0, 67.0, 67.0, 72.0, 75.0, 79.0, 82.0, 82.0, 83.0, 84.0, 84.0, 84.0, 85.0, 85.0, 85.0, 85.0, 85.0, 86.0, 86.0]}, "sylwia": {"name": "Sylwia device lifetimes", "n": 30, "wc": [0.0008, 0.8125, 0.0814, 0.2763], "chen": [0.0064, 0.6886, 0, 1], "weibull": [0, 1, 0.0257, 1.6189], "additive": [6e-09, 7.691, 0.1432, 0.2266], "published_ks": [0.0851, 0.1467, 0.2787, 0.0994], "observations": [0.0094, 0.05, 0.4064, 4.6307, 5.1741, 5.8808, 6.3348, 7.1645, 7.2316, 8.2604, 9.2662, 9.3812, 9.5223, 9.8783, 9.9346, 10.0192, 10.4077, 10.4791, 11.076, 11.325, 11.5284, 11.9226, 12.0294, 12.074, 12.1835, 12.3549, 12.5381, 12.8049, 13.4615, 13.853]}}, "presets": [{"name": "Bathtub · archived curve 3", "params": [0.25, 1.25, 0.25, 0.5]}, {"name": "Increasing · archived curve 1", "params": [0.25, 1, 0.75, 1.25]}, {"name": "Decreasing · Weibull boundary", "params": [0, 0.25, 1, 0.5]}, {"name": "Archived curve 4", "params": [0.5, 0.5, 0.25, 1.5]}, {"name": "Archived curve 5", "params": [0.25, 0.25, 0.25, 2.5]}], "simulation": [[0.25, 1, 0.75, 0.5], [0.5, 0.75, 1, 0.25], [0.75, 0.25, 0.5, 1]]}</script>
+<script>
+"use strict";
+const source=JSON.parse(document.getElementById("source").textContent);
+const el=id=>document.getElementById(id);
+const params=["alpha","beta","lambda","theta"];
+const models=["wc","chen","weibull","additive"];
+const modelNames=["Weibull Chen","Chen","Weibull","Additive Weibull"];
+const colors=["#176d5d","#ad5339","#375fa0","#7b4ca1"];
+const xmin=.02,xmax=2;
+let timer=null;
+const number=(v,d=2)=>Number(v).toFixed(d);
+const pct=v=>number(v*100,1)+"%";
+const grid=(a,b,n)=>Array.from({length:n+1},(_,i)=>a+i*(b-a)/n);
+const hparts=(t,[a,b,l,z])=>[a===0?0:a*b*t**(b-1)*Math.exp(t**b),l===0?0:l*z*t**(z-1)];
+const H=(t,[a,b,l,z])=>a*Math.expm1(t**b)+l*t**z;
+const F=(t,p)=>-Math.expm1(-H(t,p));
+const fitted=(t,p,k)=>k==="additive"?-Math.expm1(-p[0]*t**p[1]-p[2]*t**p[3]):F(t,p);
+const state=()=>params.map(key=>Number(el(key).value));
+
+function frame(id,x0,x1,ymax,yLabel,xTicks,yTicks,xFmt,yFmt){
+ const svg=el(id),w=Math.max(268,svg.clientWidth),h=w<440?225:253;
+ const bounds={left:54,right:w-14,top:19,bottom:h-34};
+ const x=v=>bounds.left+(v-x0)*(bounds.right-bounds.left)/(x1-x0);
+ const y=v=>bounds.bottom-v*(bounds.bottom-bounds.top)/ymax;
+ const line=(a,b,c,d,style)=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" ${style}/>`;
+ const label=(a,b,text,align="start")=>`<text class="axis" x="${a}" y="${b}" text-anchor="${align}">${text}</text>`;
+ const path=(values,xv,yv,style)=>`<polyline points="${values.map(v=>x(xv(v))+","+y(yv(v))).join(" ")}" fill="none" ${style}/>`;
+ const dot=(a,b,style)=>`<circle cx="${a}" cy="${b}" r="4.5" ${style}/>`;
+ const axes=yTicks.map(v=>line(bounds.left,y(v),bounds.right,y(v),'class="grid"')+label(bounds.left-7,y(v)+4,yFmt(v),"end")).join("")
+  +xTicks.map(v=>line(x(v),bounds.bottom,x(v),bounds.bottom+4,'class="grid"')+label(x(v),bounds.bottom+16,xFmt(v),"middle")).join("")
+  +label(bounds.left,bounds.top-6,yLabel)+label((bounds.left+bounds.right)/2,h-2,"Lifetime","middle");
+ svg.setAttribute("viewBox",`0 0 ${w} ${h}`);
+ return {svg,x,y,line,path,dot,axes,bounds};
+}
+
+function render(){
+ const p=state(),t=Number(el("time").value),haz=hparts(t,p),surv=Math.exp(-H(t,p)),failed=F(t,p);
+ el("timeValue").textContent=number(t);
+ el("hazardValue").textContent=number(haz[0]+haz[1],3);
+ el("survivalValue").textContent=pct(surv);
+ el("failedValue").textContent=pct(failed);
+ params.forEach((key,i)=>el(key+"Value").textContent=number(p[i]));
+ const values=grid(xmin,xmax,150).map(z=>{const parts=hparts(z,p);return [z,parts[0]+parts[1],...parts];});
+ const hi=Math.max(...values.map(row=>row[1]));
+ const raw=Math.max(.05,hi/4),magnitude=10**Math.floor(Math.log10(raw));
+ const step=[1,2,5,10].map(v=>v*magnitude).find(v=>v>=raw);
+ const top=Math.ceil(hi/step)*step||step;
+ const h=frame("hazard",0,2,top,"Hazard",[0,.5,1,1.5,2],grid(0,top,4),v=>v,v=>number(v,v>=10?0:2));
+ const yGuide=h.line(h.x(t),h.bounds.top,h.x(t),h.bounds.bottom,'stroke="#56766f" opacity=".6" stroke-dasharray="4 4"');
+ h.svg.innerHTML=h.axes+[2,3,1].map(i=>h.path(values,row=>row[0],row=>row[i],`stroke="${colors[[0,0,1,2][i]]}" stroke-width="${i===1?3:1.7}"`)).join("")+yGuide+h.dot(h.x(t),h.y(haz[0]+haz[1]),'fill="#176d5d" stroke="white"');
+ const s=frame("survival",0,2,1,"Probability",[0,.5,1,1.5,2],[0,.25,.5,.75,1],v=>v,v=>Math.round(v*100)+"%");
+ const curve=grid(0,2,150);
+ s.svg.innerHTML=s.axes+s.path(curve,v=>v,v=>Math.exp(-H(v,p)),'stroke="#176d5d" stroke-width="2.7"')
+  +s.path(curve,v=>v,v=>F(v,p),'stroke="#ad5339" stroke-width="2"')
+  +s.line(s.x(t),s.bounds.top,s.x(t),s.bounds.bottom,'stroke="#56766f" opacity=".6" stroke-dasharray="4 4"')
+  +s.dot(s.x(t),s.y(surv),'fill="#176d5d" stroke="white"')
+  +s.dot(s.x(t),s.y(failed),'fill="#ad5339" stroke="white"');
+}
+function move(t){el("time").value=number(t);render();}
+function stop(){clearInterval(timer);timer=null;el("play").textContent="Play time";}
+function choose(index){
+ source.presets[index].params.forEach((v,i)=>el(params[i]).value=v);
+ stop();move(.5);
+}
+for(const [i,p] of source.presets.entries())el("preset").add(new Option(p.name,String(i)));
+el("preset").add(new Option("Custom parameters","custom"));
+el("preset").addEventListener("change",()=>{if(el("preset").value!=="custom")choose(Number(el("preset").value));});
+params.forEach(key=>el(key).addEventListener("input",()=>{
+ stop();
+ if(Number(el("alpha").value)===0&&Number(el("lambda").value)===0)el(key).value=.01;
+ el("preset").value="custom";render();
+}));
+el("time").addEventListener("input",()=>{stop();render();});
+el("reset").addEventListener("click",()=>{stop();move(xmin);});
+el("play").addEventListener("click",()=>{
+ if(timer!==null){stop();return;}
+ if(Number(el("time").value)>=xmax)move(xmin);
+ el("play").textContent="Pause";
+ const small=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ timer=setInterval(()=>{
+  const next=Math.min(xmax,Number(el("time").value)+(small?.1:.03));
+  move(next);
+  if(next>=xmax)stop();
+ },small?200:55);
+});
+
+function compare(){
+ const data=source.examples[el("dataset").value],selection=Number(el("model").value);
+ const sorted=data.observations,n=sorted.length, xmax=Math.ceil(sorted.at(-1)/(n===50?10:2))*(n===50?10:2);
+ const xTicks=n===50?[0,20,40,60,80]:[0,2,4,6,8,10,12,14];
+ const plot=frame("comparison",0,xmax,1,"Cumulative probability",xTicks,[0,.25,.5,.75,1],v=>v,v=>Math.round(v*100)+"%");
+ const xGrid=grid(0,xmax,350);
+ const fits=models.map((key,i)=>plot.path(xGrid,t=>t,t=>fitted(t,data[key],key),`stroke="${colors[i]}" stroke-width="${i===selection?3:1.45}" opacity="${i===selection?1:.62}"`));
+ const staircase=[[0,0],...sorted.flatMap((t,i)=>[[t,i/n],[t,(i+1)/n]]),[xmax,1]];
+ plot.svg.innerHTML=plot.axes+fits.filter((_,i)=>i!==selection).join("")+fits[selection]
+  +plot.path(staircase,p=>p[0],p=>p[1],'stroke="#253837" stroke-width="1.7" stroke-dasharray="4 3"');
+ el("datasetInfo").textContent=data.name+" · "+n+" observations";
+ el("fitKey").innerHTML='<span><i style="background:#253837"></i>Empirical CDF</span>'+modelNames.map((name,i)=>`<span><i style="background:${colors[i]}"></i>${name}</span>`).join("");
+ el("scores").innerHTML=models.map((key,k)=>{
+  const d=Math.max(...sorted.map((t,i)=>{
+   const u=fitted(t,data[key],key);
+   return Math.max((i+1)/n-u,u-i/n);
+  }));
+  return `<tr class="${k===selection?"active":""}"><th scope="row">${modelNames[k]}</th><td>${number(d,4)}</td><td>${number(data.published_ks[k],4)}</td></tr>`;
+ }).join("");
+}
+for(const [key,data] of Object.entries(source.examples))el("dataset").add(new Option(data.name,key));
+modelNames.forEach((name,i)=>el("model").add(new Option(name,String(i))));
+el("dataset").addEventListener("change",compare);
+el("model").addEventListener("change",compare);
+window.addEventListener("resize",()=>{render();compare();});
+choose(0);
+compare();
+</script>
+</body>
+</html>
